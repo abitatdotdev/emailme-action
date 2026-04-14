@@ -1,0 +1,27 @@
+name: Test Send Email
+
+on:
+  workflow_dispatch:
+    inputs:
+      subject:
+        description: Email subject
+        required: false
+        default: "emailme test"
+      text:
+        description: Email body (plain text)
+        required: false
+        default: "This is a test email sent from the GitHub Actions workflow."
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Send test email
+        uses: ./github-action
+        with:
+          secret: ${{ secrets.EMAILME_SECRET }}
+          subject: ${{ inputs.subject }}
+          type: text
+          text: ${{ inputs.text }}
