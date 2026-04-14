@@ -1,0 +1,22 @@
+name: Send Email via emailme
+description: Send an email using the emailme API
+inputs:
+  secret:
+    description: Your emailme authentication secret
+    required: true
+  subject:
+    description: Email subject
+    required: true
+  type:
+    description: "Email type: text, html, or rich"
+    required: false
+    default: text
+  text:
+    description: Plain text body (required for type=text or type=rich)
+    required: false
+  html:
+    description: HTML body (required for type=html or type=rich)
+    required: false
+runs:
+  using: node20
+  main: dist/index.js
