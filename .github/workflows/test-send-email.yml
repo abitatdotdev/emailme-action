@@ -16,10 +16,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
       - name: Send test email
-        uses: ./github-action
+        uses: abitat/emailme-action@main
         with:
           secret: ${{ secrets.EMAILME_SECRET }}
           subject: ${{ inputs.subject }}
